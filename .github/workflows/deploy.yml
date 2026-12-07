@@ -35,9 +35,10 @@ jobs:
 
           ROUTES="/ /sobre /contato /telemedicina /servicos \
             /servicos/area-protegida /servicos/cartao-de-beneficios \
-            /servicos/cobertura-de-eventos /servicos/exames-domicilio \
-            /servicos/fisioterapia-domiciliar /servicos/pronto-atendimento-domiciliar \
-            /servicos/remocao-medica"
+            /servicos/clinica-medica /servicos/cobertura-de-eventos \
+            /servicos/cuidadores-de-pacientes /servicos/enfermagem-domiciliar \
+            /servicos/exames-domicilio /servicos/fisioterapia-domiciliar \
+            /servicos/pronto-atendimento-domiciliar /servicos/remocao-medica"
 
           MISSING=0
           for r in $ROUTES; do

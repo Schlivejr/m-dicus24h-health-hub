@@ -17,7 +17,10 @@ import { Route as TelemedicinaRouteImport } from './routes/telemedicina'
 import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
 import { Route as ServicosAreaProtegidaRouteImport } from './routes/servicos.area-protegida'
 import { Route as ServicosCartaoDeBeneficiosRouteImport } from './routes/servicos.cartao-de-beneficios'
+import { Route as ServicosClinicaMedicaRouteImport } from './routes/servicos.clinica-medica'
 import { Route as ServicosCoberturaDeEventosRouteImport } from './routes/servicos.cobertura-de-eventos'
+import { Route as ServicosCuidadoresDePacientesRouteImport } from './routes/servicos.cuidadores-de-pacientes'
+import { Route as ServicosEnfermagemDomiciliarRouteImport } from './routes/servicos.enfermagem-domiciliar'
 import { Route as ServicosExamesDomicilioRouteImport } from './routes/servicos.exames-domicilio'
 import { Route as ServicosFisioterapiaDomiciliarRouteImport } from './routes/servicos.fisioterapia-domiciliar'
 import { Route as ServicosProntoAtendimentoDomiciliarRouteImport } from './routes/servicos.pronto-atendimento-domiciliar'
@@ -64,10 +67,27 @@ const ServicosCartaoDeBeneficiosRoute =
     path: '/cartao-de-beneficios',
     getParentRoute: () => ServicosRoute,
   } as any)
+const ServicosClinicaMedicaRoute = ServicosClinicaMedicaRouteImport.update({
+  id: '/clinica-medica',
+  path: '/clinica-medica',
+  getParentRoute: () => ServicosRoute,
+} as any)
 const ServicosCoberturaDeEventosRoute =
   ServicosCoberturaDeEventosRouteImport.update({
     id: '/cobertura-de-eventos',
     path: '/cobertura-de-eventos',
+    getParentRoute: () => ServicosRoute,
+  } as any)
+const ServicosCuidadoresDePacientesRoute =
+  ServicosCuidadoresDePacientesRouteImport.update({
+    id: '/cuidadores-de-pacientes',
+    path: '/cuidadores-de-pacientes',
+    getParentRoute: () => ServicosRoute,
+  } as any)
+const ServicosEnfermagemDomiciliarRoute =
+  ServicosEnfermagemDomiciliarRouteImport.update({
+    id: '/enfermagem-domiciliar',
+    path: '/enfermagem-domiciliar',
     getParentRoute: () => ServicosRoute,
   } as any)
 const ServicosExamesDomicilioRoute = ServicosExamesDomicilioRouteImport.update({
@@ -101,7 +121,10 @@ export interface FileRoutesByFullPath {
   '/telemedicina': typeof TelemedicinaRoute
   '/servicos/area-protegida': typeof ServicosAreaProtegidaRoute
   '/servicos/cartao-de-beneficios': typeof ServicosCartaoDeBeneficiosRoute
+  '/servicos/clinica-medica': typeof ServicosClinicaMedicaRoute
   '/servicos/cobertura-de-eventos': typeof ServicosCoberturaDeEventosRoute
+  '/servicos/cuidadores-de-pacientes': typeof ServicosCuidadoresDePacientesRoute
+  '/servicos/enfermagem-domiciliar': typeof ServicosEnfermagemDomiciliarRoute
   '/servicos/exames-domicilio': typeof ServicosExamesDomicilioRoute
   '/servicos/fisioterapia-domiciliar': typeof ServicosFisioterapiaDomiciliarRoute
   '/servicos/pronto-atendimento-domiciliar': typeof ServicosProntoAtendimentoDomiciliarRoute
@@ -115,7 +138,10 @@ export interface FileRoutesByTo {
   '/telemedicina': typeof TelemedicinaRoute
   '/servicos/area-protegida': typeof ServicosAreaProtegidaRoute
   '/servicos/cartao-de-beneficios': typeof ServicosCartaoDeBeneficiosRoute
+  '/servicos/clinica-medica': typeof ServicosClinicaMedicaRoute
   '/servicos/cobertura-de-eventos': typeof ServicosCoberturaDeEventosRoute
+  '/servicos/cuidadores-de-pacientes': typeof ServicosCuidadoresDePacientesRoute
+  '/servicos/enfermagem-domiciliar': typeof ServicosEnfermagemDomiciliarRoute
   '/servicos/exames-domicilio': typeof ServicosExamesDomicilioRoute
   '/servicos/fisioterapia-domiciliar': typeof ServicosFisioterapiaDomiciliarRoute
   '/servicos/pronto-atendimento-domiciliar': typeof ServicosProntoAtendimentoDomiciliarRoute
@@ -131,7 +157,10 @@ export interface FileRoutesById {
   '/telemedicina': typeof TelemedicinaRoute
   '/servicos/area-protegida': typeof ServicosAreaProtegidaRoute
   '/servicos/cartao-de-beneficios': typeof ServicosCartaoDeBeneficiosRoute
+  '/servicos/clinica-medica': typeof ServicosClinicaMedicaRoute
   '/servicos/cobertura-de-eventos': typeof ServicosCoberturaDeEventosRoute
+  '/servicos/cuidadores-de-pacientes': typeof ServicosCuidadoresDePacientesRoute
+  '/servicos/enfermagem-domiciliar': typeof ServicosEnfermagemDomiciliarRoute
   '/servicos/exames-domicilio': typeof ServicosExamesDomicilioRoute
   '/servicos/fisioterapia-domiciliar': typeof ServicosFisioterapiaDomiciliarRoute
   '/servicos/pronto-atendimento-domiciliar': typeof ServicosProntoAtendimentoDomiciliarRoute
@@ -148,7 +177,10 @@ export interface FileRouteTypes {
     | '/telemedicina'
     | '/servicos/area-protegida'
     | '/servicos/cartao-de-beneficios'
+    | '/servicos/clinica-medica'
     | '/servicos/cobertura-de-eventos'
+    | '/servicos/cuidadores-de-pacientes'
+    | '/servicos/enfermagem-domiciliar'
     | '/servicos/exames-domicilio'
     | '/servicos/fisioterapia-domiciliar'
     | '/servicos/pronto-atendimento-domiciliar'
@@ -162,7 +194,10 @@ export interface FileRouteTypes {
     | '/telemedicina'
     | '/servicos/area-protegida'
     | '/servicos/cartao-de-beneficios'
+    | '/servicos/clinica-medica'
     | '/servicos/cobertura-de-eventos'
+    | '/servicos/cuidadores-de-pacientes'
+    | '/servicos/enfermagem-domiciliar'
     | '/servicos/exames-domicilio'
     | '/servicos/fisioterapia-domiciliar'
     | '/servicos/pronto-atendimento-domiciliar'
@@ -177,7 +212,10 @@ export interface FileRouteTypes {
     | '/telemedicina'
     | '/servicos/area-protegida'
     | '/servicos/cartao-de-beneficios'
+    | '/servicos/clinica-medica'
     | '/servicos/cobertura-de-eventos'
+    | '/servicos/cuidadores-de-pacientes'
+    | '/servicos/enfermagem-domiciliar'
     | '/servicos/exames-domicilio'
     | '/servicos/fisioterapia-domiciliar'
     | '/servicos/pronto-atendimento-domiciliar'
@@ -251,11 +289,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicosCartaoDeBeneficiosRouteImport
       parentRoute: typeof ServicosRoute
     }
+    '/servicos/clinica-medica': {
+      id: '/servicos/clinica-medica'
+      path: '/clinica-medica'
+      fullPath: '/servicos/clinica-medica'
+      preLoaderRoute: typeof ServicosClinicaMedicaRouteImport
+      parentRoute: typeof ServicosRoute
+    }
     '/servicos/cobertura-de-eventos': {
       id: '/servicos/cobertura-de-eventos'
       path: '/cobertura-de-eventos'
       fullPath: '/servicos/cobertura-de-eventos'
       preLoaderRoute: typeof ServicosCoberturaDeEventosRouteImport
+      parentRoute: typeof ServicosRoute
+    }
+    '/servicos/cuidadores-de-pacientes': {
+      id: '/servicos/cuidadores-de-pacientes'
+      path: '/cuidadores-de-pacientes'
+      fullPath: '/servicos/cuidadores-de-pacientes'
+      preLoaderRoute: typeof ServicosCuidadoresDePacientesRouteImport
+      parentRoute: typeof ServicosRoute
+    }
+    '/servicos/enfermagem-domiciliar': {
+      id: '/servicos/enfermagem-domiciliar'
+      path: '/enfermagem-domiciliar'
+      fullPath: '/servicos/enfermagem-domiciliar'
+      preLoaderRoute: typeof ServicosEnfermagemDomiciliarRouteImport
       parentRoute: typeof ServicosRoute
     }
     '/servicos/exames-domicilio': {
@@ -292,7 +351,10 @@ declare module '@tanstack/react-router' {
 interface ServicosRouteChildren {
   ServicosAreaProtegidaRoute: typeof ServicosAreaProtegidaRoute
   ServicosCartaoDeBeneficiosRoute: typeof ServicosCartaoDeBeneficiosRoute
+  ServicosClinicaMedicaRoute: typeof ServicosClinicaMedicaRoute
   ServicosCoberturaDeEventosRoute: typeof ServicosCoberturaDeEventosRoute
+  ServicosCuidadoresDePacientesRoute: typeof ServicosCuidadoresDePacientesRoute
+  ServicosEnfermagemDomiciliarRoute: typeof ServicosEnfermagemDomiciliarRoute
   ServicosExamesDomicilioRoute: typeof ServicosExamesDomicilioRoute
   ServicosFisioterapiaDomiciliarRoute: typeof ServicosFisioterapiaDomiciliarRoute
   ServicosProntoAtendimentoDomiciliarRoute: typeof ServicosProntoAtendimentoDomiciliarRoute
@@ -303,7 +365,10 @@ interface ServicosRouteChildren {
 const ServicosRouteChildren: ServicosRouteChildren = {
   ServicosAreaProtegidaRoute: ServicosAreaProtegidaRoute,
   ServicosCartaoDeBeneficiosRoute: ServicosCartaoDeBeneficiosRoute,
+  ServicosClinicaMedicaRoute: ServicosClinicaMedicaRoute,
   ServicosCoberturaDeEventosRoute: ServicosCoberturaDeEventosRoute,
+  ServicosCuidadoresDePacientesRoute: ServicosCuidadoresDePacientesRoute,
+  ServicosEnfermagemDomiciliarRoute: ServicosEnfermagemDomiciliarRoute,
   ServicosExamesDomicilioRoute: ServicosExamesDomicilioRoute,
   ServicosFisioterapiaDomiciliarRoute: ServicosFisioterapiaDomiciliarRoute,
   ServicosProntoAtendimentoDomiciliarRoute:
