@@ -523,15 +523,18 @@ function HomeHeader() {
 function HomePage() {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
+  const ensureVideoPlays = () => {
     const video = heroVideoRef.current;
     if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.pause();
-      return;
-    }
+    video.defaultMuted = true;
     video.muted = true;
-    void video.play().catch(() => {});
+    if (video.paused) {
+      void video.play().catch(() => {});
+    }
+  };
+
+  useEffect(() => {
+    ensureVideoPlays();
   }, []);
 
   return (
@@ -547,18 +550,19 @@ function HomePage() {
           {/* Seamless native HTML5 looping background video (no controls or spinner) */}
           <video
             ref={heroVideoRef}
+            src={heroVideoSrc}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
             poster={heroBannerSrc}
+            onLoadedData={ensureVideoPlays}
+            onCanPlay={ensureVideoPlays}
             aria-hidden="true"
             tabIndex={-1}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-          >
-            <source src={heroVideoSrc} type="video/mp4" />
-          </video>
+          />
 
           {/* Cinematic brand-deep scrim for legibility over video */}
           <div
