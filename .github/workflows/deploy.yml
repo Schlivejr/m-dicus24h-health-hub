@@ -83,6 +83,7 @@ jobs:
             ExpiresByType text/css "access plus 1 year"
             ExpiresByType image/jpeg "access plus 1 year"
             ExpiresByType image/png "access plus 1 year"
+            ExpiresByType video/mp4 "access plus 1 year"
           </IfModule>
           EOF
 

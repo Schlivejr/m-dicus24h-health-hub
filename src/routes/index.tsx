@@ -28,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import { portal } from "@/lib/medicus-content";
 import logoSrc from "@/assets/medicus24h-logo.png";
 import heroBannerSrc from "@/assets/banner1.jpg";
+import heroVideoSrc from "@/assets/loopmedicus24h.mp4";
 import ambulanceSrc from "@/assets/ambulancia.jpg";
 import protectedSrc from "@/assets/area-protegida.jpg";
 import careSrc from "@/assets/assistencia-domiciliar.jpg";
@@ -35,8 +36,6 @@ import examsSrc from "@/assets/exames-domicilio.jpg";
 
 const whatsapp = "https://wa.me/5583994064312";
 const phone = "tel:+558332400425";
-const heroVideoId = "mdLbg_PMO-s";
-const heroVideoEmbedUrl = `https://www.youtube.com/embed/${heroVideoId}?autoplay=1&mute=1&loop=1&playlist=${heroVideoId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0`;
 
 const serviceCards = [
   {
@@ -522,35 +521,44 @@ function HomeHeader() {
 }
 
 function HomePage() {
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      return;
+    }
+    video.muted = true;
+    void video.play().catch(() => {});
+  }, []);
+
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <HomeHeader />
 
       <main>
-        {/* HERO — Cinematic Video Background */}
+        {/* HERO — Cinematic Native Video Background */}
         <section
           id="inicio"
           className="relative isolate flex min-h-[580px] items-center overflow-hidden bg-brand-deep lg:min-h-[660px]"
         >
-          {/* Fallback image while video loads */}
-          <img
-            src={heroBannerSrc}
-            alt=""
+          {/* Seamless native HTML5 looping background video (no controls or spinner) */}
+          <video
+            ref={heroVideoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={heroBannerSrc}
             aria-hidden="true"
-            fetchPriority="high"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[28%_18%]"
-          />
-
-          {/* Full-bleed muted looping YouTube background video */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <iframe
-              src={heroVideoEmbedUrl}
-              title="Vídeo institucional Médicus24h"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              tabIndex={-1}
-              className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 scale-[1.08] border-0"
-            />
-          </div>
+            tabIndex={-1}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          >
+            <source src={heroVideoSrc} type="video/mp4" />
+          </video>
 
           {/* Cinematic brand-deep scrim for legibility over video */}
           <div
