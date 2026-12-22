@@ -32,7 +32,12 @@ import heroVideoSrc from "@/assets/loopmedicus24h.mp4";
 import ambulanceSrc from "@/assets/ambulancia.jpg";
 import protectedSrc from "@/assets/area-protegida.jpg";
 import careSrc from "@/assets/assistencia-domiciliar.jpg";
-import examsSrc from "@/assets/exames-domicilio.jpg";
+import atendimentoMedicoSrc from "@/assets/Atendimento-medico.jpg";
+import clinicaMedicaSrc from "@/assets/clinica-medica.jpg";
+import cuidadoHumanizadoSrc from "@/assets/cuidado-humanizado.jpg";
+import enfermagemDomiciliarSrc from "@/assets/enfermagem-domiciliar.jpg";
+import fisioterapiaDomiciliarSrc from "@/assets/fisioterapia-domiciliar.jpg";
+import telemedicinaSrc from "@/assets/Telemedicina.jpg";
 
 const whatsapp = "https://wa.me/5583994064312";
 const phone = "tel:+558332400425";
@@ -60,8 +65,8 @@ const serviceCards = [
     index: "03",
     title: "Telemedicina",
     text: "Atendimento médico online, com praticidade, conforto e segurança.",
-    image: careSrc,
-    objectPosition: "object-[55%_16%]",
+    image: telemedicinaSrc,
+    objectPosition: "object-[52%_28%]",
     icon: Monitor,
     href: "/telemedicina",
   },
@@ -69,8 +74,8 @@ const serviceCards = [
     index: "04",
     title: "Atendimento Médico",
     text: "Consultas e acompanhamento médico em diversas especialidades.",
-    image: examsSrc,
-    objectPosition: "object-[50%_20%]",
+    image: atendimentoMedicoSrc,
+    objectPosition: "object-[58%_22%]",
     icon: Stethoscope,
     href: "/servicos",
   },
@@ -78,8 +83,8 @@ const serviceCards = [
     index: "05",
     title: "Clínica Médica",
     text: "Consultas médicas, avaliação clínica completa e acompanhamento contínuo com equipe qualificada.",
-    image: examsSrc,
-    objectPosition: "object-[50%_20%]",
+    image: clinicaMedicaSrc,
+    objectPosition: "object-[45%_22%]",
     icon: Stethoscope,
     href: "/servicos/clinica-medica",
   },
@@ -105,8 +110,8 @@ const serviceCards = [
     index: "08",
     title: "Enfermagem Domiciliar",
     text: "Procedimentos e cuidados técnicos de enfermagem em casa, seguindo protocolos de segurança.",
-    image: protectedSrc,
-    objectPosition: "object-[40%_22%]",
+    image: enfermagemDomiciliarSrc,
+    objectPosition: "object-[52%_35%]",
     icon: Syringe,
     href: "/servicos/enfermagem-domiciliar",
   },
@@ -114,8 +119,8 @@ const serviceCards = [
     index: "09",
     title: "Fisioterapia em Domicílio e Hospitais",
     text: "Reabilitação motora e respiratória personalizada no conforto do lar ou em ambiente hospitalar.",
-    image: careSrc,
-    objectPosition: "object-[55%_16%]",
+    image: fisioterapiaDomiciliarSrc,
+    objectPosition: "object-[50%_48%]",
     icon: Dumbbell,
     href: "/servicos/fisioterapia-domiciliar",
   },
@@ -761,10 +766,10 @@ function HomePage() {
               <div className="relative overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/15">
                 <div className="aspect-[4/3] w-full lg:aspect-[4/4.6]">
                   <img
-                    src={careSrc}
+                    src={cuidadoHumanizadoSrc}
                     alt="Profissional de saúde Médicus24h em atendimento humanizado"
                     loading="lazy"
-                    className="h-full w-full object-cover object-[55%_16%]"
+                    className="h-full w-full object-cover object-[50%_20%]"
                   />
                 </div>
                 <div

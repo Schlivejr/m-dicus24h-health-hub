@@ -14,8 +14,12 @@ import {
 import ambulanceSrc from "@/assets/ambulancia.jpg";
 import protectedSrc from "@/assets/area-protegida.jpg";
 import careSrc from "@/assets/assistencia-domiciliar.jpg";
+import clinicaMedicaSrc from "@/assets/clinica-medica.jpg";
+import enfermagemDomiciliarSrc from "@/assets/enfermagem-domiciliar.jpg";
 import examsSrc from "@/assets/exames-domicilio.jpg";
+import fisioterapiaDomiciliarSrc from "@/assets/fisioterapia-domiciliar.jpg";
 import heroBannerSrc from "@/assets/banner1.jpg";
+import telemedicinaSrc from "@/assets/Telemedicina.jpg";
 
 export const whatsapp = "https://wa.me/5583991022983";
 export const portal = "https://portal.medicus24h.com.br/";
@@ -34,8 +38,8 @@ export const services = [
     "Clínica Médica",
     "Consultas médicas, avaliação clínica completa e acompanhamento contínuo com equipe qualificada.",
     "/servicos/clinica-medica",
-    examsSrc,
-    "object-[50%_20%]",
+    clinicaMedicaSrc,
+    "object-[45%_22%]",
   ],
   [
     House,
@@ -58,16 +62,16 @@ export const services = [
     "Enfermagem Domiciliar",
     "Procedimentos e cuidados técnicos de enfermagem no conforto do lar, com rigor clínico.",
     "/servicos/enfermagem-domiciliar",
-    protectedSrc,
-    "object-[40%_22%]",
+    enfermagemDomiciliarSrc,
+    "object-[52%_35%]",
   ],
   [
     Dumbbell,
     "Fisioterapia em Domicílio e Hospitais",
     "Atendimento fisioterapêutico especializado para reabilitação motora e respiratória em casa ou em hospitais.",
     "/servicos/fisioterapia-domiciliar",
-    careSrc,
-    "object-[55%_16%]",
+    fisioterapiaDomiciliarSrc,
+    "object-[50%_48%]",
   ],
   [
     Ambulance,
@@ -82,8 +86,8 @@ export const services = [
     "Telemedicina",
     "Atendimento médico remoto com praticidade e segurança.",
     "/telemedicina",
-    heroBannerSrc,
-    "object-[28%_18%]",
+    telemedicinaSrc,
+    "object-[52%_28%]",
   ],
   [
     FlaskConical,

@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Mail, MapPin, Phone } from "lucide
 import { Header, Footer } from "@/components/medicus-shell";
 import { Button } from "@/components/ui/button";
 import { services, whatsapp } from "@/lib/medicus-content";
-import careSrc from "@/assets/assistencia-domiciliar.jpg";
+import cuidadoHumanizadoSrc from "@/assets/cuidado-humanizado.jpg";
 
 export function pageHead(title: string, description: string, path: string) {
   return {
@@ -24,8 +24,8 @@ export function MedicusPage({
   title,
   description,
   kind = "service",
-  image = careSrc,
-  objectPosition = "object-[55%_16%]",
+  image = cuidadoHumanizadoSrc,
+  objectPosition = "object-[50%_20%]",
   highlights,
 }: {
   title: string;

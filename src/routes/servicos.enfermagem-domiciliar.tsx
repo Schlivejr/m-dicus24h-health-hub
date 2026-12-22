@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MedicusPage, pageHead } from "@/components/medicus-page";
-import protectedSrc from "@/assets/area-protegida.jpg";
+import enfermagemDomiciliarSrc from "@/assets/enfermagem-domiciliar.jpg";
 
 export const Route = createFileRoute("/servicos/enfermagem-domiciliar")({
   head: () =>
@@ -13,8 +13,8 @@ export const Route = createFileRoute("/servicos/enfermagem-domiciliar")({
     <MedicusPage
       title="Enfermagem Domiciliar"
       description="Procedimentos e cuidados técnicos de enfermagem no conforto do lar, seguindo protocolos clínicos de segurança."
-      image={protectedSrc}
-      objectPosition="object-[40%_22%]"
+      image={enfermagemDomiciliarSrc}
+      objectPosition="object-[52%_35%]"
       highlights={[
         "Administração de medicamentos, curativos e monitoramento de sinais vitais",
         "Assistência técnica de enfermagem para pós-operatório e cuidados contínuos",
